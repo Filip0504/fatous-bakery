@@ -1,0 +1,199 @@
+# Fatou's Bakery — Linux & Git Project
+
+## Project setup
+
+### 1. Creating the Ubuntu virtual machine
+
+I installed Multipass on my Mac and created a new Ubuntu virtual machine called `bakery`.
+
+I use this virtual machine as my Linux environment for the Fatou's Bakery project.
+
+- VM name: bakery
+- Operating system: Ubuntu 26.04 LTS
+- Username: ubuntu
+- Git version: 2.53.0
+
+I connected to the VM using:
+
+`multipass shell bakery`
+
+### 2. Setting up SSH authentication
+
+I needed to connect my Ubuntu VM to GitHub using SSH.
+
+SSH stands for Secure Shell. It allows secure communication between computers and services.
+
+I generated an SSH key pair using:
+
+`ssh-keygen -t ed25519 -C "my-email"`
+
+I learned that:
+- A private key must stay private and must never be shared.
+- A public key can be shared with services such as GitHub.
+- The two keys work together to authenticate the connection.
+
+I added my public SSH key to GitHub:
+
+GitHub → Settings → SSH and GPG keys → New SSH key.
+
+I used the title `bakery VM` and selected `Authentication Key`.
+
+I tested the connection using:
+
+`ssh -T git@github.com`
+
+GitHub confirmed the connection:
+
+`Hi Filip0504! You've successfully authenticated, but GitHub does not provide shell access.`
+
+This means the SSH authentication worked successfully.
+
+### 3. Creating the GitHub repository
+
+I created a new GitHub repository called:
+
+`fatous-bakery`
+
+I then copied its SSH address and cloned the repository inside my Ubuntu VM.
+
+Command used:
+
+`git clone git@github.com:Filip0504/fatous-bakery.git`
+
+Git created a local copy of the repository inside my VM.
+
+Terminal displayed:
+
+`Cloning into 'fatous-bakery'...`
+
+It also showed a warning that the repository was empty. This was expected because I had just created the repository and had not added any files yet.
+
+### 4. Understanding the repository
+
+I used these commands to navigate and inspect the project:
+
+- `pwd` — shows my current working directory.
+- `ls` — lists files and directories.
+- `cd fatous-bakery` — enters the project directory.
+- `ls -la` — shows all files, including hidden ones.
+
+I learned that Git creates a hidden directory called `.git`.
+
+This directory contains Git's internal information, including repository history and configuration.
+
+I also learned:
+- `.` means the current directory.
+- `..` means the parent directory.
+- `~` represents my home directory.
+
+### 5. Understanding Git
+
+Git is a version control system.
+
+It helps me track changes in my project and return to an earlier version if something goes wrong.
+
+GitHub is an online service where I can store and share my Git repositories.
+
+I also learned the difference between:
+- `git add` — prepares changes for a commit.
+- `git commit` — saves changes in the local Git history.
+- `git push` — sends committed changes to GitHub.
+
+### 6. Understanding branches
+
+A branch is a separate line of work inside a Git repository.
+
+It allows me to work on a ticket without making unfinished changes directly on the main branch.
+
+The workflow is:
+
+One ticket = one branch = one pull request.
+
+For Ticket 1, I created a new branch using:
+
+`git checkout -b ticket-1-teams`
+
+I learned:
+- `git` runs the Git tool.
+- `checkout` switches branches.
+- `-b` creates a new branch and switches to it.
+- `ticket-1-teams` is the branch name.
+
+Terminal confirmed:
+
+`Switched to a new branch 'ticket-1-teams'`
+
+I am now working on the Ticket 1 branch.
+
+---
+
+## Ticket 1 — Create team groups
+
+### Goal
+
+Create four Linux groups for the bakery employees.
+
+The groups will make it easier to organise employees into teams and manage their access.
+
+### 1. Groups created
+
+- `production` — Production team
+- `ventes` — Sales team
+- `compta` — Accounting team
+- `boulangerie` — Shared bakery group
+
+### 2. Commands used
+
+I created the four groups using:
+
+`sudo groupadd production`
+
+`sudo groupadd ventes`
+
+`sudo groupadd compta`
+
+`sudo groupadd boulangerie`
+
+I learned that:
+
+- `sudo` gives a command elevated privileges.
+- `groupadd` is the Linux command for creating a group.
+- The final word is the name of the group.
+
+### 3. Verifying the groups
+
+I used:
+
+`getent group production ventes compta boulangerie`
+
+Terminal returned:
+
+production:x:1001:
+
+ventes:x:1002:
+
+compta:x:1003:
+
+boulangerie:x:1004:
+
+This confirmed that all four groups were created successfully.
+
+I learned that GID stands for Group ID. Linux uses a numerical identifier to identify each group.
+
+The groups currently have no supplementary members because I haven't created or added the employees yet.
+
+### 4. What I learned
+
+I learned that Linux groups make it easier to organise users into teams and manage their access.
+
+Instead of managing every user individually, we can put users into groups.
+
+I also learned that every group has its own GID (Group ID), which Linux uses to identify it.
+
+Ubuntu documentation showed `addgroup` and `delgroup`.
+
+The `man` command opens a manual page for a Linux command.
+
+The `-g` / `--gid` option lets an administrator specify a Group ID instead of accepting an automatically assigned one.
+
+I practised using `sudo`, `groupadd` and `getent` to create and verify Linux groups.
