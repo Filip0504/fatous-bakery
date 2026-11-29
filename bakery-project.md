@@ -197,3 +197,35 @@ The `man` command opens a manual page for a Linux command.
 The `-g` / `--gid` option lets an administrator specify a Group ID instead of accepting an automatically assigned one.
 
 I practised using `sudo`, `groupadd` and `getent` to create and verify Linux groups.
+
+
+
+
+## Ticket 2 – Create users and add them to groups
+
+Created four user accounts:
+- fatou
+- moussa
+- awa
+- ibrahim
+
+Commands used:
+- `sudo adduser fatou`
+- `sudo adduser moussa`
+- `sudo adduser awa`
+- `sudo adduser ibrahim`
+
+Added the users to their working groups:
+
+- `sudo usermod -aG production,boulangerie moussa`
+- `sudo usermod -aG ventes,boulangerie awa`
+- `sudo usermod -aG compta,boulangerie ibrahim`
+- `sudo usermod -aG production,ventes,compta,boulangerie fatou`
+
+Verified the accounts and group memberships with `id username`.
+
+What I learned:
+- Every user gets their own primary group when the account is created.
+- Supplementary groups allow users to access shared resources based on their job.
+- `-G` specifies supplementary groups.
+- `-a` means append. It is important because without it, existing supplementary group memberships can be replaced.
