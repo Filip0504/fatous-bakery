@@ -229,3 +229,43 @@ What I learned:
 - Supplementary groups allow users to access shared resources based on their job.
 - `-G` specifies supplementary groups.
 - `-a` means append. It is important because without it, existing supplementary group memberships can be replaced.
+
+
+
+### Ticket 3 – Protect the folders
+
+Commands I used:
+
+```bash
+sudo mkdir -p /srv/boulangerie/{recettes,commandes,compta,commun}
+
+sudo chown root:production /srv/boulangerie/recettes
+sudo chown root:ventes /srv/boulangerie/commandes
+sudo chown root:compta /srv/boulangerie/compta
+sudo chown root:boulangerie /srv/boulangerie/commun
+
+sudo chmod 2770 /srv/boulangerie/{recettes,commandes,compta,commun}
+
+ls -l /srv/boulangerie
+```
+
+What I learned:
+
+I created four folders for the different teams in the bakery.
+
+I used `chown` to assign the correct group to each folder. The owner stays root, while the team gets access through its group.
+
+I learned that Linux permissions have three categories: owner, group and others.
+
+- `4` = read
+- `2` = write
+- `1` = execute
+- `7` = read, write and execute
+- `0` = no permissions
+
+The `2770` permission gives the owner and group full access, while others have no access.
+
+The extra `2` enables setgid. New files and folders inherit the group of their parent folder. This helps the team share files without manually changing the group every time.
+
+I checked the result with `ls -l`. All four folders showed `drwxrws---` and the correct groups.
+
