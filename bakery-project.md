@@ -317,3 +317,65 @@ For example, Awa created two files, but they have different groups:
 - `schedule.txt` belongs to `boulangerie`.
 
 This showed me that the setgid permission from Ticket 3 works as expected.
+
+
+
+## Ticket 5 – Access audit
+
+I tested if the employees could access files based on their group memberships and folder permissions.
+
+### 1. Testing access
+
+**Awa – Accounting report**
+
+```bash
+su - awa
+cat /srv/boulangerie/compta/report.txt
+```
+
+Result: Permission denied.
+
+Awa could not read the accounting report because she is not a member of the `compta` group.
+
+**Moussa – Customer orders**
+
+```bash
+su - moussa
+ls /srv/boulangerie/commandes
+```
+
+Result: Permission denied.
+
+Moussa could not access the orders folder because he is not a member of the `ventes` group.
+
+**Fatou – Accounting report**
+
+```bash
+su - fatou
+cat /srv/boulangerie/compta/report.txt
+```
+
+Result: The text was displayed successfully.
+
+Fatou could read the report because she belongs to all the bakery teams.
+
+**Moussa – Shared schedule**
+
+```bash
+su - moussa
+echo "Moussa: Sunday" >> /srv/boulangerie/commun/schedule.txt
+```
+
+Result: The text was added successfully.
+
+Moussa could write to the shared schedule because he is a member of the `boulangerie` group.
+
+### 2. What I learned
+
+- `cat` displays the contents of a file.
+- `ls` lists the contents of a directory.
+- `>>` appends text to an existing file without deleting the previous content.
+- Group membership and folder permissions determine which files and folders a user can access.
+
+I learned that employees should only have access to the files they need for their work. This is called the principle of least privilege.
+
