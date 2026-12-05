@@ -269,3 +269,51 @@ The extra `2` enables setgid. New files and folders inherit the group of their p
 
 I checked the result with `ls -l`. All four folders showed `drwxrws---` and the correct groups.
 
+
+
+## Ticket 4 – Work begins
+
+I logged in as the different employees to test if they could work with the folders assigned to their teams.
+
+I used `su - username` to switch between accounts and `exit` to return to my ubuntu account.
+
+### Files created
+
+**Moussa:**
+
+```bash
+echo "Flour, water, salt, yeast" > /srv/boulangerie/recettes/baguette.txt
+```
+
+**Ibrahim:**
+
+```bash
+echo "October revenue: 12,000 euros" > /srv/boulangerie/compta/report.txt
+```
+
+**Awa:**
+
+```bash
+echo "Order: 50 croissants for Saturday" > /srv/boulangerie/commandes/saturday.txt
+
+echo "Schedule: I work Saturday morning" > /srv/boulangerie/commun/schedule.txt
+```
+
+I checked the files with `ls -l` to see if they were created and who owned them.
+
+### What I learned
+
+- `su -` allows me to switch to another user.
+- `exit` takes me back to the previous user.
+- `echo` writes text.
+- `>` sends the text into a file. If the file already exists, it will be overwritten.
+- `ls -l` shows details about files, including owner, group and permissions.
+
+I noticed that the group of a new file depends on the group of its parent folder.
+
+For example, Awa created two files, but they have different groups:
+
+- `saturday.txt` belongs to `ventes`.
+- `schedule.txt` belongs to `boulangerie`.
+
+This showed me that the setgid permission from Ticket 3 works as expected.
