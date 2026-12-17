@@ -413,3 +413,39 @@ Results:
 - Awa is not allowed to use sudo.
 
 I learned that administrator rights should only be given to people who need them. Giving everyone admin access increases the risk of accidental damage or unauthorized changes.
+
+
+
+
+## Ticket 8 — Awa is leaving (offboarding)
+
+Awa left the company, so I had to remove her access without losing her work.
+
+First, I locked her account and searched for files owned by her.
+
+Commands used:
+- `sudo usermod -L awa`
+- `sudo find /srv/boulangerie -user awa`
+
+I found two files:
+- `/srv/boulangerie/commun/schedule.txt`
+- `/srv/boulangerie/commandes/saturday.txt`
+
+I transferred ownership of both files to Fatou.
+
+I then created a backup of Awa's home directory:
+- `sudo mkdir -p /srv/archives`
+- `sudo tar -czf /srv/archives/awa-home.tar.gz /home/awa`
+
+I checked that the archive existed and inspected its contents before deleting her account.
+
+Finally, I deleted Awa's account and home directory:
+- `sudo deluser --remove-home awa`
+
+Results:
+- Awa's account no longer exists.
+- Both work files belong to Fatou.
+- The backup is preserved in `/srv/archives/awa-home.tar.gz`.
+- No files with missing owners were found under `/srv`.
+
+I learned that offboarding must be done in the correct order. First lock the account, then transfer and back up the work, verify everything, and only then delete the account.
