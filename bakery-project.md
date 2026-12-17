@@ -449,3 +449,45 @@ Results:
 - No files with missing owners were found under `/srv`.
 
 I learned that offboarding must be done in the correct order. First lock the account, then transfer and back up the work, verify everything, and only then delete the account.
+
+
+
+
+## Ticket 9 — Final report
+
+### 1. Access matrix
+
+I checked the access rights for all employees.
+
+- Fatou has access to all four folders.
+- Moussa has access to commandes and commun after changing to sales.
+- Ibrahim has access to compta and commun.
+- Awa had access to commandes and commun before leaving the company.
+
+### 2. Access audit results
+
+During Ticket 5, I tested whether employees could access files outside their assigned teams.
+
+Awa could not access the accounting report.
+
+Moussa could not access customer orders.
+
+Fatou could access the accounting report.
+
+Moussa could write to the shared schedule.
+
+All tests produced the expected results.
+
+### 3. Three things I learned
+
+Linux groups make it easier to manage users and their access to shared resources.
+
+File permissions and the principle of least privilege help protect sensitive information.
+
+Git branches and pull requests allow me to work on individual tasks, track changes and merge them safely into the main branch.
+
+### Final reflection
+
+During this project, I practised managing Linux users and groups, setting folder permissions, testing access, changing user roles and handling employee offboarding.
+
+I also practised using Git and GitHub to document my work and manage changes through branches and pull requests.
