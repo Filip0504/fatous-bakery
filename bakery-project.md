@@ -396,3 +396,20 @@ Results:
 - Moussa could access `/srv/boulangerie/commandes` and see `saturday.txt`.
 
 I learned that when an employee changes roles, it is important to remove them from the old group before adding them to the new group. This prevents them from keeping access to files they no longer need.
+
+
+
+
+## Ticket 7 — Who has admin rights?
+
+I checked who belongs to the sudo group and verified Awa's sudo permissions.
+
+Commands used:
+- `getent group sudo`
+- `sudo -l -U awa`
+
+Results:
+- The `ubuntu` account belongs to the `sudo` group.
+- Awa is not allowed to use sudo.
+
+I learned that administrator rights should only be given to people who need them. Giving everyone admin access increases the risk of accidental damage or unauthorized changes.
