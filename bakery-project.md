@@ -379,3 +379,20 @@ Moussa could write to the shared schedule because he is a member of the `boulang
 
 I learned that employees should only have access to the files they need for their work. This is called the principle of least privilege.
 
+
+
+## Ticket 6 — Role change
+
+Moussa changed roles from production to sales. I removed him from the `production` group and added him to the `ventes` group.
+
+Commands used:
+- `sudo gpasswd -d moussa production`
+- `sudo usermod -aG ventes moussa`
+
+I logged in again as Moussa to test the permissions.
+
+Results:
+- Moussa could no longer access `/srv/boulangerie/recettes`.
+- Moussa could access `/srv/boulangerie/commandes` and see `saturday.txt`.
+
+I learned that when an employee changes roles, it is important to remove them from the old group before adding them to the new group. This prevents them from keeping access to files they no longer need.
